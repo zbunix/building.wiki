@@ -55,6 +55,11 @@ sudo ldconfig
 
 echo "Finished."
 ```
+* 缺少库
+```
+wei@arcoandroid:~/env$ /usr/bin/kscope
+/usr/bin/kscope: error while loading shared libraries: libkatepartinterfaces.so.0: cannot open shared object file: No such file or directory
+```
 
 * 安装最新的bcompare
 # 下载安装包
