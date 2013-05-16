@@ -75,42 +75,42 @@ deb http://mirrors.sohu.com/ubuntu/ lucid-backports universe main multiverse res
 kdm图形化登录管理器
 ---------------------
 <pre>
-sudo apt-get install kdm
+$ sudo apt-get install kdm
 ubuntu kdm gdm 转换
-sudo dpkg-reconfigure kdm
-sudo apt-get remove kdm
+$ sudo dpkg-reconfigure kdm
+$ sudo apt-get remove kdm
 </pre>
 
 xdm图形化登录管理器
 -----------------------
 ```
-$ apt-get install  xdm
-$ dpkg-reconfigure xdm
-$ service gdm stop
-$ service xdm stop
-$ service kdm stop
+$ sudo apt-get install  xdm
+$ sudo dpkg-reconfigure xdm
+$ sudo service gdm stop
+$ sudo service xdm stop
+$ sudo service kdm stop
 ```
 
-    * 启动XDM时关掉本地UI
+  * 启动XDM时关掉本地UI
 ```
-root@android-work2:/# vi /etc/X11/xdm/xdm-config
+$ sudo vi /etc/X11/xdm/xdm-config
 !DisplayManager.requestPort:    0
 ```
     * 关掉本地UI
 ```
-root@android-work2:/# vi /etc/X11/xdm/Xservers
+$ sudo vi /etc/X11/xdm/Xservers
 #:0 local /usr/bin/X :0 vt7 -nolisten tcp
 ```
 
-    * 权限配置和使能广播
+  * 权限配置和使能广播
 ```
-root@android-work2:/# vi /etc/X11/xdm/Xaccess
+$ sudo vi /etc/X11/xdm/Xaccess
 *                                       #any host can get a login window
 
 *               CHOOSER BROADCAST       #any indirect host can get a chooser
 ```
 
-   * 加快搜索速度  
+  * 加快搜索速度  
 (干掉xdm error : Cannot convert Internet address to host name)远程登录linux主机过慢问题  
 有时客户端想远程登录一台linux主机，但每次登录输入密码后都会等很长一段时间才会进入，
 这是因为linux主机在返回信息时需要解析ip，如果在linux主机的hosts文件事先加入客户端的ip地址，
@@ -141,19 +141,19 @@ root@android-work2:/# vi /etc/hosts
 192.168.1.60        PC2012041414DBB
 ```
 
-    * 查看xdm log调式信息
+  * 查看xdm log调式信息
 ```
-root@android-work2:/# cat /var/log/xdm.log 
-```
-
-   * 重启xdm服务
-```
-service xdm restart
+$ sudo cat /var/log/xdm.log 
 ```
 
-    * 安装ui
+  * 重启xdm服务
 ```
-[/root]#apt-get install ubuntu-desktop
+$ sudo service xdm restart
+```
+
+  * 安装ui
+```
+$ sudo apt-get install ubuntu-desktop
 ```
 
 安装xmanager远程登录gdm服务
