@@ -60,19 +60,14 @@ vi /etc/gdm/gdm.schemas
     把下边schema中的root去掉，放到上面的那个里面，终于万事大吉，在登陆框里看到root了
 ```
 
-修改国内快速源--网易
+修改国内快速源--sohu
 ==============================
 <pre>
-deb http://mirrors.163.com/ubuntu/ lucid main universe restricted multiverse
-deb-src http://mirrors.163.com/ubuntu/ lucid main universe restricted multiverse
-deb http://mirrors.163.com/ubuntu/ lucid-security universe main multiverse restricted
-deb-src http://mirrors.163.com/ubuntu/ lucid-security universe main multiverse restricted
-deb http://mirrors.163.com/ubuntu/ lucid-updates universe main multiverse restricted
-deb http://mirrors.163.com/ubuntu/ lucid-proposed universe main multiverse restricted
-deb-src http://mirrors.163.com/ubuntu/ lucid-proposed universe main multiverse restricted
-deb http://mirrors.163.com/ubuntu/ lucid-backports universe main multiverse restricted
-deb-src http://mirrors.163.com/ubuntu/ lucid-backports universe main multiverse restricted
-deb-src http://mirrors.163.com/ubuntu/ lucid-updates universe main multiverse restricted
+deb http://mirrors.sohu.com/ubuntu/ lucid main universe restricted multiverse
+deb http://mirrors.sohu.com/ubuntu/ lucid-security universe main multiverse restricted
+deb http://mirrors.sohu.com/ubuntu/ lucid-updates universe main multiverse restricted
+deb http://mirrors.sohu.com/ubuntu/ lucid-proposed universe main multiverse restricted
+deb http://mirrors.sohu.com/ubuntu/ lucid-backports universe main multiverse restricted
 </pre>
 
 安装ubuntu server10.04图形界面
@@ -96,13 +91,12 @@ $ service xdm stop
 $ service kdm stop
 ```
 
-   * 启动XDM时关掉本地UI
+    * 启动XDM时关掉本地UI
 ```
 root@android-work2:/# vi /etc/X11/xdm/xdm-config
 !DisplayManager.requestPort:    0
 ```
-
-   * 关掉本地UI
+    * 关掉本地UI
 ```
 root@android-work2:/# vi /etc/X11/xdm/Xservers
 #:0 local /usr/bin/X :0 vt7 -nolisten tcp
@@ -116,7 +110,8 @@ root@android-work2:/# vi /etc/X11/xdm/Xaccess
 *               CHOOSER BROADCAST       #any indirect host can get a chooser
 ```
 
-   * 加快搜索速度(干掉xdm error : Cannot convert Internet address to host name)远程登录linux主机过慢问题  
+   * 加快搜索速度  
+(干掉xdm error : Cannot convert Internet address to host name)远程登录linux主机过慢问题  
 有时客户端想远程登录一台linux主机，但每次登录输入密码后都会等很长一段时间才会进入，
 这是因为linux主机在返回信息时需要解析ip，如果在linux主机的hosts文件事先加入客户端的ip地址，
 这时再从客户端远程登录linux就会变很快,这里所说的远程登录不仅仅是ssh，
@@ -145,6 +140,7 @@ root@android-work2:/# vi /etc/hosts
 192.168.1.106           y3-app-29
 192.168.1.60        PC2012041414DBB
 ```
+
     * 查看xdm log调式信息
 ```
 root@android-work2:/# cat /var/log/xdm.log 
