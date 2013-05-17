@@ -1,6 +1,6 @@
 Welcome to the building wiki!
 浏览器里播放插件和独立音乐播放器混音BUG
-
+```
 / # ls -l /system/app
 total 40812
 -rw-r--r--    1 1013     1013         97697 May 16 06:41 AccountAndSyncSettings.apk
@@ -310,5 +310,5 @@ wei@arcoandroid:~/android/emev_bsp/mydroid$ find -name qwerty.kl |xargs ls -l
 
 wei@arcoandroid:~/android/emev_bsp/mydroid/device/renesas/emev$ grep qwerty.kl ./ -r
 ./AndroidBoard.mk:	$(LOCAL_PATH)/emev-keypad.kl:system/usr/keylayout/qwerty.kl
-
+```
 
