@@ -43,7 +43,8 @@ if [ $? -eq 0 ]; then
 fi
 
 echo "Downloading KDE3 libraries needed by kscope..."
-wget http://ftp.debian.org/debian/pool/main/k/kdebase/kate_3.5.9.dfsg.1-6+lenny1_${ARCH}.deb
+# wget http://ftp.debian.org/debian/pool/main/k/kdebase/kate_3.5.9.dfsg.1-6+lenny1_${ARCH}.deb
+wget http://mirrors.mit.edu/gnewsense/gnewsense-parkes/gnewsense/pool/main/k/kdebase/kate_3.5.9.dfsg.1-6+lenny1_${ARCH}.deb
 dpkg -x kate_3*.deb kate
 
 echo "Installing KDE3 libraries..."
