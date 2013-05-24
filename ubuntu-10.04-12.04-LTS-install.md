@@ -1,3 +1,12 @@
+* VIM中空格代替tab 
+开始用vim写的代码，发现如果你用tab来缩进那么移植到其他人的机器上可能就会显示乱掉，
+但是单纯用空格的话输入比较麻烦，所以修改tab用空格代替是最好的了，当然你可以设置替代的空格数。
+```
+set expandtab     " 使用空格代替tab.
+set tabstop=4     " 空格数量是4。
+set shiftwidth=4  " 自动缩进的宽度。 
+```
+
 * Ubuntu 10.04和WindowsXP双系统下如何修改默认启动顺序
 ```
 vi  /boot/grub/grub.cfg
