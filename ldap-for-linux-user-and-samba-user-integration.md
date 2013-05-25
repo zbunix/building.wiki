@@ -8,7 +8,7 @@ openldap增删改查
 -----------------
 
 查dc=example,dc=com条目下全部子条目
-$ ldapsearch -xLLL -b "dc=example,dc=com"
+  $ ldapsearch -xLLL -b "dc=example,dc=com"
 
 
 删条目uid=foo,ou=people,dc=example,dc=com
