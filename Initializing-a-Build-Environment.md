@@ -13,7 +13,11 @@ apt-get install git-core gnupg flex bison gperf build-essential zip curl zlib1g-
 
 * sun-java5-jdk1.5
 ```
-wget http://ftp.cc.uoc.gr/Java/Linux-x86_64/1.5u22/jdk-1_5_0_22-linux-amd64.bin
+$ wget wget http://ftp.cc.uoc.gr/Java/Linux-x86_64/1.5u22/jdk-1_5_0_22-linux-amd64.bin
+```
+* sun-java6-jdk1.6
+```
+$ wget http://ftp.cc.uoc.gr/Java/Linux-x86_64/1.6u24/jdk-6u24-linux-x64.bin
 ```
 
 * 手动执行安装sun-java6-jdk文件
