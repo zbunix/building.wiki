@@ -1,3 +1,6 @@
+android env
+----------------
+
 * 额外安装android4.0编译环境
 <pre>
 $ sudo apt-get install texinfo gettext
@@ -7,6 +10,11 @@ $ sudo apt-get install texinfo gettext
 <pre>
 apt-get install git-core gnupg flex bison gperf build-essential zip curl zlib1g-dev libc6-dev lib32ncurses5-dev ia32-libs x11proto-core-dev libx11-dev lib32readline5-dev lib32z-dev libgl1-mesa-dev g++-multilib mingw32 tofrodos python-markdown libxml2-utils xsltproc
 </pre>
+
+* sun-java5-jdk1.5
+```
+wget http://ftp.cc.uoc.gr/Java/Linux-x86_64/1.5u22/jdk-1_5_0_22-linux-amd64.bin
+```
 
 * 手动执行安装sun-java6-jdk文件
 <pre>
