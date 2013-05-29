@@ -1,3 +1,19 @@
+git
+================
+
+* Ubuntu 10.04升级git到1.7.2或更高的可行方法
+
+Ubuntu 10.04升级git到1.7.2或更高的可行方法
+android源码编译时要求git版本不低于1.7.2，
+ubuntu自带的低于这个版本，
+ 
+采用下面这个方式来升级git
+ 
+$ sudo add-apt-repository ppa:git-core/ppa
+$ sudo apt-get update
+$ sudo apt-get install git-core curl
+```
+
 * 设置所有用户editor, Git用户名,邮件地址的缺省值
 <pre>
 root@android-work1:/# cat /etc/profile.d/nwd.sh 
