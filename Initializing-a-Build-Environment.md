@@ -74,3 +74,18 @@ Java HotSpot(TM) 64-Bit Server VM (build 20.5-b03, mixed mode)
  Java(TM) SE Runtime Environment (build 1.6.0_26-b03)
  Java HotSpot(TM) 64-Bit Server VM (build 20.1-b02, mixed mode)
 </pre>
+
+* mkimage" command not found
+```
+如果使用make uImage 则能生成由uboot 引导的内核文件， 需要用到
+uboot/tools/mkimage，可以在/etc/bashrc 文件末加入一下语句：
+export PATH:=$PATH:/usr/src/arm/u-boot-1.1.5/tools
+这样就能直接引用mkimage 命令。
+
+前提是uboot/tools目录下有mkimage这个工具，需要编译才能生成：
+生成的工具在uboot的tools里面，把这个mkimage考到/usr/bin下就行了：
+
+$ cp mkimage /usr/bin/mkimage
+
+$ sudo apt-get install uboot-mkimage
+```
