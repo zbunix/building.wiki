@@ -1,9 +1,32 @@
 * 手工指定参数创建git用户
 ```
-$ sudo adduser --home /git --uid 1002 --gid 1002 git 
+$ sudo addgroup --gid 1002
+addgroup: Only one or two names allowed.
+zbunix@ubuntu:~$ sudo addgroup --gid 1002 git
+Adding group `git' (GID 1002) ...
+Done.
+zbunix@ubuntu:~$ sudo adduser --home /git --uid 1002 --gid 1002 git
 Warning: The home dir /git you specified already exists.
-adduser: The GID 1002 does not exist.
+Adding user `git' ...
+Adding new user `git' (1002) with group `git' ...
+The home directory `/git' already exists.  Not copying from `/etc/skel'.
+adduser: Warning: The home directory `/git' does not belong to the user you are currently creating.
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+Changing the user information for git
+Enter the new value, or press ENTER for the default
+        Full Name []: 
+        Room Number []: 
+        Work Phone []: 
+        Home Phone []: 
+        Other []: 
+Is the information correct? [Y/n] y
+
+$ sudo chown git:git -R /git
 ```
+
+
 
 * 初始密码
 <pre>
