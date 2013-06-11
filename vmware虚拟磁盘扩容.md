@@ -1,4 +1,4 @@
-80GB--150GB无损磁盘空间调整
+80GB--200GB无损磁盘空间调整
 
 ```
 root@ubuntu:/# fdisk /dev/sdb
