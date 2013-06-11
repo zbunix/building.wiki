@@ -1,3 +1,10 @@
+* 手工指定参数创建git用户
+```
+$ sudo adduser --home /git --uid 1002 --gid 1002 git 
+Warning: The home dir /git you specified already exists.
+adduser: The GID 1002 does not exist.
+```
+
 * 初始密码
 <pre>
   os-group组里用户密码： os123456
