@@ -1,11 +1,10 @@
 * 手工指定参数创建git用户
 ```
-$ sudo addgroup --gid 1002
-addgroup: Only one or two names allowed.
-zbunix@ubuntu:~$ sudo addgroup --gid 1002 git
+$ sudo addgroup --gid 1002 git
 Adding group `git' (GID 1002) ...
 Done.
-zbunix@ubuntu:~$ sudo adduser --home /git --uid 1002 --gid 1002 git
+
+$ sudo adduser --home /git --uid 1002 --gid 1002 git
 Warning: The home dir /git you specified already exists.
 Adding user `git' ...
 Adding new user `git' (1002) with group `git' ...
