@@ -1,6 +1,11 @@
 android env
 ----------------
 
+* 安装包
+```
+sudo apt-get install ia32-libs lib32z1-dev lib32bz2-dev
+```
+
 * 额外安装android4.0编译环境
 <pre>
 $ sudo apt-get install texinfo gettext
