@@ -1,6 +1,61 @@
 git
 ================
 
+* git打包方法
+```
+用git的打包命令
+git archive
+
+比如 
+git archive --format zip --output xxxxx.zip master
+
+其中master是分支名称
+
+其实，你的这个问题本身不是git的问题，应该是打包时如何忽略.git的问题。
+我现在如果要将git管理的代码打包，基本上有两种办法，我将两段sh贴出来
+1、这种比较土，创建了两个目录，其中一个是nogit，将.git文件删除之后，在打包
+
+#!/bin/bash
+#get real path
+cd `echo ${0%/*}`
+abspath=`pwd`
+cd $abspath/code/git/cos
+git checkout master
+git pull
+rm -rf $abspath/code/nogit/cos
+cp -rf $abspath/code/git/cos $abspath/code/nogit
+find $abspath/code/nogit/cos -type d -name '.git' -exec rm -rf {} \;
+cd $abspath/code/nogit
+tar zcf cos.tar.gz cos
+while read LINE
+do
+  echo "update $LINE"
+  cd $LINE
+  rsync -avu --delete --progress $abspath/code/nogit/cos.tar.gz $LINE
+done < $abspath/setting.txt
+rm -f $abspath/code/nogit/cos.tar.gz
+
+2、这种是直接通过tar命令的参数来忽略.git/README等项目部署无关的文件。
+
+  
+#!/bin/bash
+#get real path
+cd `echo ${0%/*}`
+abspath=`pwd`
+cd $abspath/code/git/cos
+git checkout master
+git pull
+cd ..
+tar zcf ../../cos.tar.gz cos --exclude ".git" --exclude "README*"
+while read LINE
+do
+  echo "update $LINE"
+  cd $LINE
+  rsync -avu --delete --progress $abspath/cos.tar.gz $LINE
+done < $abspath/setting.txt
+rm -f $abspath/cos.tar.gz
+```
+
 * Ubuntu 10.04升级git到1.7.2或更高的可行方法
 
 Ubuntu 10.04升级git到1.7.2或更高的可行方法
