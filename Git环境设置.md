@@ -1,4 +1,4 @@
-* 让git忽略掉文件权限检查
+* git忽略掉文件权限检查
 <pre>
 #old mode 100755 new mode 100644, 让git忽略掉文件权限检查
 git config --global core.filemode false
@@ -41,10 +41,7 @@ After doing this, you may fix the identity used for this commit with:
  
  1580 files changed, 205989 insertions(+), 0 deletions(-)
 </pre>
-* 忽略文件或者目录权限修改
-<pre>
-git config core.filemode false
-</pre>
+
 * 查看当前用户git配置
 <pre>
 os-weizb@android-work1:~/android/SDK2308$ git config -l
