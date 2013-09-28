@@ -1,3 +1,7 @@
+* 让git忽略掉文件权限检查
+#old mode 100755 new mode 100644, 让git忽略掉文件权限检查
+git config --global core.filemode false
+
 * 设置所有用户editor, Git用户名,邮件地址的缺省值
 <pre>
 root@android-work1:/# cat /etc/profile.d/nwd.sh 
