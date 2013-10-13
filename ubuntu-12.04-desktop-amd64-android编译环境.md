@@ -63,6 +63,7 @@ greeter-show-manual-login=true
 </pre
 
 
+
 Ubuntu 12.04使用Gnome2 Shell桌面
 ================================
 <pre>
@@ -70,6 +71,77 @@ $ sudo apt-get install gnome-shell
 </pre>
 装完之后注销，然后登录的时候选择Gnome即可
 
+安装samba服务器
+================================
+<pre>
+$ sudo apt-get install smbfs samba
+
+$ vi /etc/samba/smb.conf
+[global]
+        workgroup = MYGROUP
+        server string = Samba
+
+        log file = /var/log/samba/log.%m
+        max log size = 50
+
+        security = user
+        passdb backend = tdbsam
+
+        encrypt passwords=yes
+        socket options = TCP_NODELAY
+        include = /etc/samba/smb.conf.%G
+
+        load printers = no
+        printing = bsd
+        printcap name = /dev/null
+        disable spoolss = yes
+
+[homes]
+        comment = Home Directories
+        browseable = no
+        writable = yes
+        path = /home/%S/ard
+        valid users = %S
+        create mode = 0664   
+        directory mode = 0775
+
+
+[share]
+        comment = os3-server samba
+        path = /home
+        browseable = yes
+        writable = yes
+        write list = @samba-all
+        valid users = @samba-all
+        create mode = 0664   
+        directory mode = 0775
+
+[Public]
+        comment = Public
+        path = /home/qnap/Public
+        browseable = yes
+        writable = yes
+        write list = @samba-all
+        valid users = @samba-all
+        create mode = 0664   
+        directory mode = 0775
+
+$ vi  /etc/samba/smb.conf-os-group
+[os-group]
+    comment = os-group samba
+    #path = /nwd-data/os-group
+    path = /share
+    browseable = yes
+    writable = yes
+    write list = @os-group
+       valid users = @os-group
+    create mode = 0664   
+    directory mode = 0775
+
+建smb用户和密码
+$ sudo  smbpasswd -a zbunix
+
+</pre>
 
  编译错误"/usr/bin/ld: cannot find -lz"
 ========================================
