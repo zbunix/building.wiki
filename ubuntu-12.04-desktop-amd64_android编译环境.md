@@ -1,6 +1,46 @@
 ubuntu-12.04-desktop-amd64.iso
 ================================
 
+xmanager-ubuntu-12.0-lightdm配置
+================================
+<pre>
+$ vi /etc/lightdm/lightdm.conf
+
+[SeatDefaults]
+user-session=ubuntu
+greeter-session=unity-greeter
+greeter-hide-users=true  
+allow-guest=false  
+
+[XDMCPServer]
+enabled=true
+greeter-show-manual-login=true 
+</pre>
+
+启用XDMCPServer
+<pre>
+[XDMCPServer]
+enabled=true
+</pre>
+
+登陆界面不显示或隐藏用户列表
+<pre>
+[SeatDefaults]
+greeter-hide-users=true 
+</pre>
+
+关闭guest用户
+<pre>
+[SeatDefaults]
+allow-guest=false 
+</pre>
+
+需要手动输入用户名和密码
+<pre>
+[XDMCPServer]
+greeter-show-manual-login=true 
+</pre
+
 Ubuntu 12.04使用Gnome2 Shell桌面
 ================================
 <pre>
@@ -12,4 +52,3 @@ $ sudo apt-get install gnome-shell
  编译错误"/usr/bin/ld: cannot find -lz"
 ========================================
  编译的时候出现"/usr/bin/ld: cannot find -lz"错误，需要安装zlib-dev这个包，在线安装命令为：apt-get install zlib1g-dev
-
