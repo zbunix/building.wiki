@@ -3,6 +3,8 @@ ubuntu-12.04-desktop-amd64.iso
 
 xmanager-ubuntu-12.0-lightdm配置
 ================================
+
+xmanager使用的lightdm配置文件
 <pre>
 $ vi /etc/lightdm/lightdm.conf
 
@@ -40,6 +42,7 @@ allow-guest=false
 [XDMCPServer]
 greeter-show-manual-login=true 
 </pre
+
 
 Ubuntu 12.04使用Gnome2 Shell桌面
 ================================
