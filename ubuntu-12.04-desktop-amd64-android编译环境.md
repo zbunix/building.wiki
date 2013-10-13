@@ -74,3 +74,19 @@ $ sudo apt-get install gnome-shell
  编译错误"/usr/bin/ld: cannot find -lz"
 ========================================
  编译的时候出现"/usr/bin/ld: cannot find -lz"错误，需要安装zlib-dev这个包，在线安装命令为：apt-get install zlib1g-dev
+
+在ubuntu x86_64 GCC4.6上ics编译错误以及解决办法
+============================================
+<pre>
+将gcc版本降低为4.4可以避免ics编译错误：
+$ sudo apt-get install gcc-4.4
+$ sudo rm -f /usr/bin/gcc
+$ sudo ln -s /usr/bin/gcc-4.4  /usr/bin/gcc
+
+$ sudo apt-get install g++-4.4
+$ sudo rm -f /usr/bin/g++
+$ sudo ln -s /usr/bin/g++-4.4  /usr/bin/g++
+
+$ sudo apt-get install g++-4.4-multilib
+
+</pre>
