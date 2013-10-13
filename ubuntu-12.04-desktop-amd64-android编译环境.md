@@ -116,4 +116,6 @@ ubuntu12.04 64bit 编译kernel源码时出现如下错误：
         checklist.c:(.text+0x61): undefined reference to `acs_map'
         安装libncurses5-dev可以解决
         sudo apt-get install libncurses5-dev
+
+======>这两个程序任意时刻只能装一个，不能共存，所以编译时需注意
 </pre>
