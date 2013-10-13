@@ -1,6 +1,25 @@
 ubuntu-12.04-desktop-amd64.iso
 ================================
 
+重启窗口管理器lightdm
+=====================
+<pre>
+sudo restart lightdm
+</pre>
+
+在各种DM间任意切换
+================
+<pre>
+GDM--------GTK
+KDM--------Qt
+XDM------
+LightDM----
+</pre>
+
+$sudo dpkg-reconfigure gdm
+
+
+
 xmanager-ubuntu-12.0-lightdm配置
 ================================
 
