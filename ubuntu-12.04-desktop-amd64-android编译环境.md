@@ -63,9 +63,10 @@ greeter-show-manual-login=true
 </pre
 
 
-
+================================
 Ubuntu 12.04使用Gnome2 Shell桌面
 ================================
+==================================
 <pre>
 $ sudo apt-get install gnome-shell
 </pre>
