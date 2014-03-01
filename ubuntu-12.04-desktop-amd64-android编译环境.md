@@ -144,6 +144,38 @@ $ sudo  smbpasswd -a zbunix
 
 </pre>
 
+简单配置samba服务器
+==========================
+<pre>
+zbunix@32u:~/ard$ cat smb.conf 
+#建smb用户和密码: $ sudo smbpasswd -a user_name
+#重启samba服务  : $ sudo service smb restart
+
+[global]
+    workgroup = MYGROUP
+    server string = Samba
+    log file = /var/log/samba/log.%m
+    max log size = 50
+    security = user
+    passdb backend = tdbsam
+    encrypt passwords=yes
+    socket options = TCP_NODELAY
+    #include = /etc/samba/smb.conf.%G
+    load printers = no
+    printing = bsd
+    printcap name = /dev/null
+    disable spoolss = yes
+
+[homes]
+    comment = Home Directories
+    browseable = no
+    writable = yes
+    path = /home/%S
+    valid users = %S
+    create mode = 0664   
+    directory mode = 0775
+</pre>
+
  编译错误"/usr/bin/ld: cannot find -lz"
 ========================================
  编译的时候出现"/usr/bin/ld: cannot find -lz"错误，需要安装zlib-dev这个包，在线安装命令为：apt-get install zlib1g-dev
