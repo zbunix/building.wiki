@@ -1,3 +1,52 @@
+buntu 12.04 Desktop 版本配置静态 IP地址
+-------------------------------------
+<pre>
+1. 配置静态ip地址
+
+$sudo vi /etc/network/interfaces
+
+原有内容只有如下两行：
+
+auto lo
+
+iface lo inet loopback
+
+向末尾追加以下内容：
+
+auto eth1
+
+iface eth1 inet static
+
+address 192.168.0.8
+
+gateway 192.168.0.1
+
+netmask 255.255.255.0
+
+network 192.168.0.0
+
+broadcast 192.168.0.255
+
+然后保存退出；
+
+2. 手动配置 dns 
+
+$sudo vi /etc/resolv.conf
+
+想末尾追加如下内容：
+
+nameserver 202.96.134.133
+nameserver 202.96.128.166
+然后保存退出。
+
+3. 重启 network 使修改生效
+
+$sudo /etc/init.d/networking restart
+
+试能否ping到网关和局域网内的其它机器，然后再试试能否上网?
+
+</pre>
+
 * VIM中空格代替tab 
 开始用vim写的代码，发现如果你用tab来缩进那么移植到其他人的机器上可能就会显示乱掉，
 但是单纯用空格的话输入比较麻烦，所以修改tab用空格代替是最好的了，当然你可以设置替代的空格数。
