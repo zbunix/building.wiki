@@ -1,4 +1,4 @@
-``
+<pre>
 [global]
         workgroup = WORKGROUP
         server string = Samba
@@ -50,4 +50,4 @@
         valid users = root os-weizb zbunix git
         create mode = 0664   
         directory mode = 0775
-``
+</pre>
