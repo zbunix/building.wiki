@@ -1,3 +1,22 @@
+* git_config_env
+<pre>
+zbunix@ubuntu:~$ cat /etc/profile.d/android.sh 
+#set java environment
+export JAVA_HOME=/opt/jdk1.6.0_25
+export CLASSPATH=./:$JAVA_HOME/lib:$JAVA_HOME/jre/lib
+export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:/opt/arm-2010.09/bin:$PATH:.
+
+export EDITOR="vim" 
+git config --global user.name $USER
+git config --global user.email $USER@gmail.com
+
+#maven envirment
+#export M2_HOME=/opt/apache-maven-3.0.5
+#export M2=$M2_HOME/bin
+#export MAVEN_OPTS="-Xms256m -Xmx512m"
+#export PATH=$PATH:$M2
+</pre>
+
 * git忽略掉文件权限检查
 <pre>
 #old mode 100755 new mode 100644, 让git忽略掉文件权限检查
