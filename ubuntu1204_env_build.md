@@ -26,6 +26,13 @@ $ cat ~/.gitconfig
 </pre>
 
 <pre>
+diff时，用git difftool <file_name>来查看就会直接弹出bcompare.
+
+merge时，要先用git merge <branch_name> 来merge一下，
+然后如果提示merge有冲突，才用git mergetool来调用bcompare来merge
+</pre>
+
+<pre>
 Ubuntu12.04手动添加DNS后无法保存
 ==============================
 sudo vi  /etc/resolvconf/resolv.conf.d/tail
