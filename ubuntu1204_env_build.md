@@ -12,17 +12,28 @@ sudo dpkg -i bcompare-4.0.0.18847_amd64.deb
 
 <pre>
 $ cat ~/.gitconfig 
+zbunix@32u:~/ard/rk3188/4.2_release$ cat /home/zbunix/.gitconfig 
 [color]
 	ui = auto
 [user]
 	name = zbunix
 	email = zbunix@gmail.com
+
 [merge]
 	tool = bc3
 [mergetool "bc3"]
-	cmd = /usr/bin/bcompare $LOCAL\n    $REMOTE $BASE $MERGED
+	cmd = /usr/bin/bcompare $LOCAL $REMOTE $BASE $MERGED
 	trustExitCode = true
+[diff]
+	external = /home/zbunix/ard/env_ard/git-diff-wrapper.sh
+[difftool]     
+    prompt = false
 
+$ cat /home/zbunix/ard/env_ard/git-diff-wrapper.sh
+#!/bin/sh
+# diff is called by git with 7 parameters:
+# path old-file old-hex old-mode new-file new-hex new-mode
+"/usr/bin/bcompare" "$2" "$5" | cat
 </pre>
 
 <pre>
