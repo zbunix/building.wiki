@@ -11,6 +11,21 @@ sudo dpkg -i bcompare-4.0.0.18847_amd64.deb
 </pre>
 
 <pre>
+$ cat ~/.gitconfig 
+[color]
+	ui = auto
+[user]
+	name = zbunix
+	email = zbunix@gmail.com
+[merge]
+	tool = bc3
+[mergetool "bc3"]
+	cmd = /usr/bin/bcompare $LOCAL\n    $REMOTE $BASE $MERGED
+	trustExitCode = true
+
+</pre>
+
+<pre>
 Ubuntu12.04手动添加DNS后无法保存
 ==============================
 sudo vi  /etc/resolvconf/resolv.conf.d/tail
