@@ -6,9 +6,7 @@ sudo apt-get upgrade
 sudo apt-get dist-upgrade
 sudo apt-get install --reinstall lightdm
 sudo start lightdm
-
 sudo aptitude install ia32-libs
-
 sudo dpkg -i bcompare-4.0.0.18847_amd64.deb
 </pre>
 
