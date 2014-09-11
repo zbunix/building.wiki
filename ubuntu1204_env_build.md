@@ -1,4 +1,4 @@
-* 文件内容比较工具beyond compare4
+* 在Git中用beyond compare进行比较合并
 <pre>
 sudo stop lightdm
 sudo apt-get update
