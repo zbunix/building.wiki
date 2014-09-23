@@ -1,3 +1,26 @@
+ubuntu 12.04中永久添加dns的方法
+<pre>
+设置DNS：
+Ubuntu设置DNS，只要将DNS地址写入/ect/resolv.conf文件即可，但在12.04 desktop版中，重启系统之后，静态IP设置生效，但无法链接外网，/etc/resole.conf文件的DNS地址也覆盖掉了。
+解决办法，在/etc/resolvconf/resolv.conf.d/目录下创建tail文件，写入
+nameserver 202.96.134.133
+nameserver 202.96.128.68
+然后重启，DNS生效。
+
+静态IP配置方法：
+编辑/etc/network/interfaces，删掉内容，并输入以下几行（假设你的网卡是eth0）
+sudo gedit /etc/network/interfaces
+auto eth0
+iface eth0 inet static   //指定为static
+address 192.168.1.103   //IP地址
+gateway 192.168.1.1   //网关
+netmask 255.255.255.0   //子网掩码
+network 192.168.1.0   //这个是网络？
+broadcast 192.168.1.255   //广播
+然后重启网络设备
+sudo /etc/init.d/networking restart
+<pre>
+
 ubuntu-12.04-desktop-amd64.iso
 ================================
 
