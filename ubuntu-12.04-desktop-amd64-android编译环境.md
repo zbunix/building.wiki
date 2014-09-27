@@ -1,3 +1,23 @@
+怎样将mount_umount_cp权限给其他用户
+<pre>
+要设置某用户能使用mount需要用root来设置
+mount命令只有root可以执行
+所以需要用sudo这个命令设置某用户在执行mount的时候也拥有root权限
+
+sudo工具由文件/etc/sudoers进行配置,其实就是编辑这个文件
+这个文件的编辑必须必须用visudo这个命令来编辑，不能用其他的记事本
+
+具体操作如下
+root下
+# visudo
+然后找到
+root ALL=(ALL) ALL
+这一行，在这一行下面添加一行
+test localhost=/bin/mount
+test localhost=/bin/umount
+test localhost=/bin/cp
+</pre>
+
 ubuntu 12.04中永久添加dns的方法
 <pre>
 设置DNS：
