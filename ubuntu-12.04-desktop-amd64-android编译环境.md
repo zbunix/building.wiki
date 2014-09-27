@@ -1,4 +1,4 @@
-怎样将mount_umount_cp权限给其他用户
+怎样将mount_umount_cp_chown权限给普通test用户
 <pre>
 要设置某用户能使用mount需要用root来设置
 mount命令只有root可以执行
@@ -7,15 +7,18 @@ mount命令只有root可以执行
 sudo工具由文件/etc/sudoers进行配置,其实就是编辑这个文件
 这个文件的编辑必须必须用visudo这个命令来编辑，不能用其他的记事本
 
-具体操作如下
-root下
-# visudo
-然后找到
-root ALL=(ALL) ALL
-这一行，在这一行下面添加一行
-test localhost=/bin/mount
-test localhost=/bin/umount
-test localhost=/bin/cp
+zbunix@server:/bin$ sudo cat /etc/sudoers                                             
+Defaults        env_reset
+Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+root    ALL=(ALL:ALL) ALL
+zbunix  ALL=(ALL) ALL
+test   ALL=NOPASSWD:/bin/mount,/bin/umount,/bin/cp,/bin/chown
+
+# Members of the admin group may gain root privileges
+%admin ALL=(ALL) ALL
+
+# Allow members of group sudo to execute any command
+%sudo   ALL=(ALL:ALL) ALL
 </pre>
 
 ubuntu 12.04中永久添加dns的方法
