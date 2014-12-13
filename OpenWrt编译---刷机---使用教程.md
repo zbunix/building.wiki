@@ -1,3 +1,4 @@
+<pre>
 Cisco/Linksys在2003年发布了WRT54G这款无线路由器，同年有人发现它的IOS是基于Linux的，然而Linux是基于GPL许可证发布的，按照该许可证Cisco应该把WRT54G 的IOS的源代码公开。2003年3月， Cisco迫于公众压力公开了WRT54G的源代码。此后就有了一些基于Cisco源码的第三方路由器固件，OpenWrt就是其中的一个。
 OpenWrt的特点：
 可扩展性好，可以在线安装您所需要的功能，目前有1000多个功能包可选；
@@ -84,3 +85,4 @@ opkg install  //在线安装软件包
 opkg remove  //移除软件包
 复制代码
 登录Web管理界面，前提是该OpenWrt系统中要安装了Web界面，一般是Luci，登录方式与普通路由器无异，打开浏览器，输入路由器IP即可进入登录界面，OpenWrt的默认IP是192.168.1.1。
+</pre>
