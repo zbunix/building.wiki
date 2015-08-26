@@ -195,7 +195,7 @@ $ sudo  smbpasswd -a zbunix
 <pre>
 zbunix@32u:~/ard$ cat smb.conf 
 #建smb用户和密码: $ sudo smbpasswd -a user_name
-#重启samba服务  : $ sudo service smb restart
+#重启samba服务  : $ sudo service smbd restart
 
 [global]
     workgroup = MYGROUP
